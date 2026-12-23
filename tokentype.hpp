@@ -13,7 +13,7 @@ enum class TokenType {
     LESS, LESS_EQUAL,
 
     // literals
-    IDENTIFIER, STRING, NUMBER,
+    IDENTIFIER, STRING, INTEGER, DOUBLE,
 
     // reserved keywords
     AND, CLASS, ELSE, FALSE, FUN, FOR, IF, NIL, OR,

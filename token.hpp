@@ -2,6 +2,7 @@
 #define TOKEN_HPP
 #include <string>
 #include "tokentype.hpp"
+
 // holds properties of tokens (type, lexeme, and line)
 class Token {
     private:
@@ -16,5 +17,20 @@ class Token {
         // prints type, lexeme, and line
         std::string toString();
 };
+
+// tokens but for literals (integers, doubles, strings)
+// since we need to keep track of the actual value instead of just the lexeme
+template <typename T>
+class LiteralToken : public Token {
+    private:
+        T literal; // actual value
+    public:
+        // initialize all private members PLUS the actual value
+        LiteralToken(TokenType, std::string, int, T);
+};
+
+template class LiteralToken<int>;
+template class LiteralToken<double>;
+template class LiteralToken<std::string>;
 
 #endif
