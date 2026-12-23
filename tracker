@@ -8,3 +8,13 @@ Fixes
 
 Concepts covered
 - tokens, lexemes, maximal munch, token types, lookahead, lexer
+
+
+**12/23/26**
+
+Fixes
+- Argument mismatches in addToken() overload
+- Used unique_ptr and make_unique to create a vector of raw Tokens and LiteralTokens
+
+Concepts covered
+- polymorphism, maximal munch, literal-scanning, mapping, <memory>
