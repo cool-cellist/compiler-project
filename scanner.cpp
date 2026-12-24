@@ -63,6 +63,8 @@ void Scanner::scanToken() {
             line++;
             break;
 
+        case '"' : string(); break;
+
         default:
             if (isDigit(c)) {
                 number();
@@ -100,7 +102,7 @@ void Scanner::error(int line, std::string message) {
 }
 
 void Scanner::report(int line, std::string where, std::string message) {
-    std::cout << "[line " + std::to_string(line) + "] Error" + where + ": " + message;
+    std::cout << "[line " + std::to_string(line) + "] Error" + where + ": " + message << "\n";
     hadError = true;
 }
 
