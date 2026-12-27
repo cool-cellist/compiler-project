@@ -8,12 +8,29 @@ Token::Token(TokenType type, std::string lexeme, int line) {
     this->line = line;
 }
 
+Token::Token(TokenType type, std::string lexeme, int line, std::variant<std::monostate, int, double, std::string> literalValue) {
+    this->type = type;
+    this->lexeme = lexeme;
+    this->line = line;
+    this->literalValue = literalValue;
+}
+
 std::string Token::toString() {
     return (std::to_string(static_cast<int>(type)) + " " + lexeme + " " + std::to_string(line));
 }
 
-template <typename T>
-LiteralToken<T>::LiteralToken(TokenType type, std::string lexeme, int line, T literal) :
-    Token(type, lexeme, line) {
-        this->literal = literal;
+TokenType Token::getTokenType() {
+    return type;
+}
+
+std::string Token::getLexeme() {
+    return lexeme;
+}
+
+int Token::getLine() {
+    return line;
+}
+
+std::variant<std::monostate, int, double, std::string> Token::getLiteralValue() {
+    return literalValue;
 }

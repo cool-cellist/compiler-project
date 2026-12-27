@@ -1,6 +1,6 @@
 #ifndef TOKENTYPE_HPP
 #define TOKENTYPE_HPP
-// different types of tokens we can 'output'
+// different types of tokens we can recognize from the source code
 enum class TokenType {
     // single-character tokens
     LEFT_PAREN, RIGHT_PAREN, LEFT_BRACE, RIGHT_BRACE,

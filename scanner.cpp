@@ -13,13 +13,13 @@ Scanner::Scanner(std::string source) {
 
 // Scanning lexemes / outputting tokens
 
-std::vector<std::unique_ptr<Token>>& Scanner::scanTokens() {
+std::vector<Token> Scanner::scanTokens() {
     while (!isAtEnd()) {
         start = current;
         scanToken();
     }
 
-    tokens.push_back(std::make_unique<Token>(TokenType::END_OF_FILE, "", line));
+    tokens.push_back(Token(TokenType::END_OF_FILE, "", line));
 
     return tokens;
 }
@@ -80,13 +80,12 @@ void Scanner::scanToken() {
 
 void Scanner::addToken(TokenType type) {
     std::string lexeme = source.substr(start, current-start);
-    tokens.push_back(std::make_unique<Token>(type, lexeme, line));
+    tokens.push_back(Token(type, lexeme, line));
 }
 
-template <typename T>
-void Scanner::addToken(TokenType type, T literal) {
+void Scanner::addToken(TokenType type, std::variant<std::monostate, int, double, std::string> literal) {
     std::string lexeme = source.substr(start, current-start);
-    tokens.push_back(std::make_unique<LiteralToken<T>>(type, lexeme, line, literal));
+    tokens.push_back(Token(type, lexeme, line, literal));
 }
 
 
