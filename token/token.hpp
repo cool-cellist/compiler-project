@@ -1,8 +1,8 @@
 #ifndef TOKEN_HPP
 #define TOKEN_HPP
-#include <variant>
 #include <string>
 #include "tokentype.hpp"
+#include "../value/value.hpp"
 
 // holds properties of tokens (type, lexeme, and line)
 class Token {
@@ -10,12 +10,12 @@ class Token {
         TokenType type; // type of token we identify this to be
         std::string lexeme; // lexeme we read from raw source code
         int line; // line that we find this token on
-        std::variant<std::monostate, int, double, std::string> literalValue;
+        V literalValue;
 
     public:
         // initialize all private members
         Token(TokenType, std::string, int);
-        Token(TokenType, std::string, int, std::variant<std::monostate, int, double, std::string>);
+        Token(TokenType, std::string, int, V);
 
         // prints type, lexeme, and line
         std::string toString();
@@ -26,7 +26,7 @@ class Token {
 
         // if this is a literal token, return the literal value.
         // otherwise, return std::monostate
-        std::variant<std::monostate, int, double, std::string> getLiteralValue();
+        V getLiteralValue();
 };
 
 #endif

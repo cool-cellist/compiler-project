@@ -83,7 +83,7 @@ void Scanner::addToken(TokenType type) {
     tokens.push_back(Token(type, lexeme, line));
 }
 
-void Scanner::addToken(TokenType type, std::variant<std::monostate, int, double, std::string> literal) {
+void Scanner::addToken(TokenType type, V literal) {
     std::string lexeme = source.substr(start, current-start);
     tokens.push_back(Token(type, lexeme, line, literal));
 }

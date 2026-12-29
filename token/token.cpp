@@ -8,7 +8,7 @@ Token::Token(TokenType type, std::string lexeme, int line) {
     this->line = line;
 }
 
-Token::Token(TokenType type, std::string lexeme, int line, std::variant<std::monostate, int, double, std::string> literalValue) {
+Token::Token(TokenType type, std::string lexeme, int line, V literalValue) {
     this->type = type;
     this->lexeme = lexeme;
     this->line = line;
@@ -31,6 +31,7 @@ int Token::getLine() {
     return line;
 }
 
-std::variant<std::monostate, int, double, std::string> Token::getLiteralValue() {
+
+V Token::getLiteralValue() {
     return literalValue;
 }

@@ -5,7 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include <memory>
-#include <variant>
+#include "../value/value.hpp"
 #include "../token/tokentype.hpp"
 #include "../token/token.hpp"
 
@@ -21,7 +21,7 @@ class Scanner {
 
         void scanToken(); // uses switch statement to determine lexemes' token types
         void addToken(TokenType); // adds token to stack
-        void addToken(TokenType, std::variant<std::monostate, int, double, std::string>); // adds literal token to stack
+        void addToken(TokenType, V); // adds literal token to stack
 
         // status checkers / updaters
         
