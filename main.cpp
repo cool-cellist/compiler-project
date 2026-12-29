@@ -2,6 +2,7 @@
 #include "token\token.hpp"
 #include "expr\expr.hpp"
 #include "ast\astprinter.hpp"
+#include "parser\parser.hpp"
 #include <fstream>
 #include <vector>
 #include <iostream>
@@ -33,17 +34,9 @@ int main() {
         cout << token.toString() << "\n";
     }
 
-    std::unique_ptr<Expr> expression = std::make_unique<Binary>(
-        std::make_unique<Unary>(
-            Token(TokenType::MINUS, "-", 0),
-            std::make_unique<Literal>(123)
-        ),
-        Token(TokenType::STAR, "*", 0),
-        std::make_unique<Grouping>(
-            std::make_unique<Literal>(45.67)
-        )
-    );
+    Parser parser(tokens);
+    std::unique_ptr<Expr> expr = parser.parse();
 
     AstPrinter printer;
-    std::cout << printer.print(expression) << "\ndone.";
+    std::cout << printer.print(expr) << "\ndone.";
 }
