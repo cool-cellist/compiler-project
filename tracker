@@ -18,3 +18,15 @@ Fixes
 
 Concepts covered
 - polymorphism, maximal munch, literal-scanning, mapping, <memory>
+
+**12/28/26**, Parser added
+
+Fixes:
+- recursive descent stack bugs
+- literals now use std::variant (less convolution)
+- parser uses unique_ptr to represent different kinds of expressions
+- misc bugs -> 'required from ... [with ...]; this usually has to do with instantiation or copying
+- makefile error 3 -> token index out of bounds
+
+Concepts covered:
+- recursive descent, ambiguity, precedence, associativity, nested classes, panic mode error recovery, synchronization, grammar hierarchy
