@@ -40,14 +40,14 @@ std::vector<std::unique_ptr<Expr>> Unary::getExpr() {
 
 
 
-Literal::Literal(std::variant<std::monostate, int, double, std::string> value) :
+Literal::Literal(V value) :
     value(value) {}
 
 void Literal::accept(Visitor& visitor) {
     visitor.visitLiteral(*this);
 }
 
-std::variant<std::monostate, int, double, std::string> Literal::getValue() {
+V Literal::getValue() {
     return value;
 }
 

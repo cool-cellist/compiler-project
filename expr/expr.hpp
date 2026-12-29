@@ -1,9 +1,9 @@
 #ifndef EXPR_HPP
 #define EXPR_HPP
 #include "../token/token.hpp"
+#include "../value/value.hpp"
 #include <memory>
 #include <vector>
-#include <variant>
 
 class Binary;
 class Unary;
@@ -64,14 +64,14 @@ class Unary : public Expr {
 };
 
 class Literal : public Expr {
-    std::variant<std::monostate, int, double, std::string> value;
-                                                                              
+           
+    V value;
     public:
         // initializes the components to this expr object
-        Literal(std::variant<std::monostate, int, double, std::string> value);
+        Literal(V value);
 
         // returns the expression(s) as a vector
-        std::variant<std::monostate, int, double, std::string> getValue();
+        V getValue();
 
         // accepts a visitor and calls their visit method to perform an operation on this expression
         void accept(Visitor& visitor) override;
